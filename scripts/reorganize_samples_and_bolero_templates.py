@@ -467,9 +467,9 @@ def _parse_bolero_filename(filename: str) -> Dict[str, Any]:
     idx_str, title, key_short, bpm_str, num_str, den_str = m.groups()
     is_min = key_short.endswith("m")
     root_name = key_short[:-1] if is_min else key_short
-    full_key = f"{root_name} {'Minor' if is_min else 'Major'}"
     sharp_note = FLAT_TO_SHARP_NOTE.get(root_name, "C")
     scale_name = "Natural Minor" if is_min else "Major"
+    full_key = f"{sharp_note} {scale_name}"
     midi_root = 60 + NOTE_TO_SEMITONE.get(root_name, 0)
     return {
         "index": idx_str,
