@@ -23,6 +23,8 @@ VERSION = Path(__file__).with_name('VERSION').read_text(encoding='utf-8').strip(
 
 
 def blank_templates(payload):
+    from mpc_compat import restore_mixer_tracks, reconcile_generated_clips
+
     root = ET.fromstring(payload['templates/template_drum.xpm'])
     for element in root.iter():
         if element.tag in {'SampleName', 'SampleFile'}:
@@ -65,6 +67,8 @@ def blank_templates(payload):
 
     project = clean(project)
     project['data']['tracks'] = project['data'].get('tracks', [])[:1]
+    restore_mixer_tracks(project['data'])
+    reconcile_generated_clips(project['data'])
     text = raw[:start] + json.dumps(project, ensure_ascii=False)
     assert not project['data'].get('samples') and '/Users/' not in text and '/Volumes/' not in text
     payload['templates/template_project.xpj'] = gzip.compress(text.encode(), mtime=0)
